@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Collage Completo</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .mosaico {
+    display: grid;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    grid-gap: 0;
+    background-color: #fff;
+  }
+
+  .mosaico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .texto-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.95);
+    padding: 25px 40px;
+    border-radius: 15px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    z-index: 999;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  }
+
+  .spotify {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="mosaico" id="mosaico"></div>
+
+<div class="texto-centro">
+  ¿PODEMOS INTENTARLO UNA ÚLTIMA VEZ MI CIELO? 🥺♥
+</div>
+
+<div class="spotify">
+  <iframe src="https://open.spotify.com/embed/track/5ds1Hh3lo4JUF2vflqyayK?utm_source=generator" width="300" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<script>
+const fotos = [
+"https://i.postimg.cc/Rq44QCF6/fotos-1.jpg","https://i.postimg.cc/MXqqbZTf/fotos-2.jpg","https://i.postimg.cc/grmmqcJ6/fotos-3.jpg","https://i.postimg.cc/rzMMCymr/fotos-4.jpg","https://i.postimg.cc/DmnndfZs/fotos-5.jpg","https://i.postimg.cc/fkCZH4t6/fotos-6.jpg","https://i.postimg.cc/xqnnyjCv/fotos-7.jpg","https://i.postimg.cc/K4xxrczD/fotos-8.jpg","https://i.postimg.cc/s1ss9fXJ/fotos-9.jpg","https://i.postimg.cc/CdSSHM1N/fotos-10.jpg","https://i.postimg.cc/mhBBNZDV/fotos-11.jpg","https://i.postimg.cc/tYmbjhzx/fotos-12.jpg","https://i.postimg.cc/K4xxrczJ/fotos-13.jpg","https://i.postimg.cc/23rrFj6H/fotos-14.jpg","https://i.postimg.cc/Hjdd4WxZ/fotos-15.jpg","https://i.postimg.cc/YjRkXcGf/fotos-16.jpg","https://i.postimg.cc/Rq44QCFD/fotos-17.jpg","https://i.postimg.cc/dD6vWMkj/fotos-18.jpg","https://i.postimg.cc/PNyh6GpS/fotos-19.jpg","https://i.postimg.cc/t7kyr0n0/fotos-20.jpg","https://i.postimg.cc/4nssb4dx/fotos-21.jpg","https://i.postimg.cc/jCttQq5j/fotos-22.jpg","https://i.postimg.cc/w3ggcxvv/fotos-23.jpg","https://i.postimg.cc/XX44cNJq/fotos-24.jpg","https://i.postimg.cc/V5mmBs6d/fotos-25.jpg","https://i.postimg.cc/ZCDmSrL6/fotos-26.jpg","https://i.postimg.cc/nCwxJv1G/fotos-27.jpg","https://i.postimg.cc/xcFQ2KPy/fotos-28.jpg","https://i.postimg.cc/WhfVvM7n/fotos-29.jpg","https://i.postimg.cc/Ln0SpzVQ/fotos-30.jpg","https://i.postimg.cc/JsDL4G6R/fotos-31.jpg","https://i.postimg.cc/nXjJcCRH/fotos-32.jpg","https://i.postimg.cc/hXzBPfy4/fotos-33.jpg","https://i.postimg.cc/TKL6Yp73/fotos-34.jpg","https://i.postimg.cc/LhDRydYw/fotos-35.jpg","https://i.postimg.cc/F1pmPtk9/fotos-36.jpg","https://i.postimg.cc/crJW2Dwp/fotos-37.jpg","https://i.postimg.cc/QHMDw6cZ/fotos-38.jpg","https://i.postimg.cc/6yQKgHCt/fotos-39.jpg","https://i.postimg.cc/2V5YMHn6/fotos-40.jpg","https://i.postimg.cc/GTLRcKNW/fotos-41.jpg","https://i.postimg.cc/kDqqFM4D/fotos-42.jpg","https://i.postimg.cc/LnsSwyj4/fotos-43.jpg","https://i.postimg.cc/H8YmpzRD/fotos-44.jpg","https://i.postimg.cc/LnsSwyj8/fotos-45.jpg","https://i.postimg.cc/ZvbmTHg1/fotos-46.jpg","https://i.postimg.cc/F7Kv8P0L/fotos-47.jpg","https://i.postimg.cc/Thffq2wY/fotos-48.jpg","https://i.postimg.cc/ZCqm2f68/fotos-49.jpg","https://i.postimg.cc/QK8DXmP6/fotos-50.jpg","https://i.postimg.cc/56kJVwm6/fotos-51.jpg","https://i.postimg.cc/hfGn6CVV/fotos-52.jpg","https://i.postimg.cc/QHnD3pqw/fotos-53.jpg","https://i.postimg.cc/bsFPhQR7/fotos-54.jpg","https://i.postimg.cc/rKYTkS9v/fotos-55.jpg","https://i.postimg.cc/fSzswCpQ/fotos-56.jpg","https://i.postimg.cc/21bD8VH0/fotos-57.jpg","https://i.postimg.cc/v4gsHcPP/fotos-58.jpg","https://i.postimg.cc/87JSPjyK/fotos-59.jpg","https://i.postimg.cc/682X5yHb/fotos-60.jpg","https://i.postimg.cc/ZWBSKCfg/fotos-61.jpg","https://i.postimg.cc/Sn2hNJZ3/fotos-62.jpg","https://i.postimg.cc/fVtNTJH1/fotos-63.jpg","https://i.postimg.cc/pmhHXp0g/fotos-64.jpg","https://i.postimg.cc/MnMSKvsC/fotos-65.jpg","https://i.postimg.cc/3k4TJdS5/fotos-66.jpg","https://i.postimg.cc/DSJTy8jV/fotos-67.jpg","https://i.postimg.cc/TKL6Yp76/fotos-68.jpg","https://i.postimg.cc/bZDhNsC8/fotos-69.jpg","https://i.postimg.cc/0zMs2bW2/fotos-70.jpg","https://i.postimg.cc/MnMSKvPG/fotos-71.jpg","https://i.postimg.cc/DSJTy8jZ/fotos-72.jpg","https://i.postimg.cc/dhbK7wpF/fotos-73.jpg","https://i.postimg.cc/ZWGh942Z/fotos-74.jpg"
+];
+
+const mosaico = document.getElementById('mosaico');
+
+function actualizarMosaico() {
+  mosaico.innerHTML = '';
+  const filas = Math.ceil(Math.sqrt(fotos.length * window.innerHeight / window.innerWidth));
+  const columnas = Math.ceil(fotos.length / filas);
+  mosaico.style.gridTemplateColumns = `repeat(${columnas}, 1fr)`;
+  mosaico.style.gridTemplateRows = `repeat(${filas}, 1fr)`;
+
+  fotos.forEach(url => {
+    const img = document.createElement('img');
+    img.src = url;
+    mosaico.appendChild(img);
+  });
+}
+
+window.addEventListener('resize', actualizarMosaico);
+actualizarMosaico();
+</script>
+
+</body>
+</html>
